@@ -1,88 +1,124 @@
-name: "高德地图净化[墨鱼版]"
-description: "开屏/首页/搜索/打车/我的页面净化。使用前请卸载高德地图，挂载模块后再装回使用。需开启 MITM 并信任证书。由 Loon 插件完整转换，脚本逻辑与原版一致。"
-author: "@ddgksf2013（墨鱼手记），Egern 格式转换"
-open_url: "https://apps.apple.com/app/id461703208"
-
-rules:
-  - domain_suffix:
-      match: "optimus-ads.amap.com"
-      policy: DIRECT
+name: "高德地图"
+description: "缺德地图有治了。需开启 MITM 并信任证书。由 Loon 插件完整转换。"
+author: "RuCu6, kokoryh，Egern 格式转换"
+icon: "https://rucu6.pages.dev/Icons/app/amap.png"
 
 url_rewrites:
-  - match: "^https?://.*\\.amap\\.com/ws/aos/alimama/splash_screen"
-    location: "http://reject-200/"
-  - match: "^https?://.*\\.amap\\.com/v\\d/ai_rec/"
-    location: "http://reject-dict/"
-  - match: "^https?://.*\\.amap\\.com/ws/faas/amap-navigation/card-service-route-plan\\?"
-    location: "http://reject-dict/"
-  - match: "^https?://.*\\.amap\\.com/ws/boss/order_web/\\w{8}_information"
-    location: "http://reject-200/"
-  - match: "^https?://.*\\.amap\\.com/ws/asa/ads_attribution"
+  # 移除广告下发请求（原规则带 User-Agent 条件，Egern 无对应条件，按 URL 拦截）
+  - match: "^http://.+/amdc/mobileDispatch"
     location: "http://reject/"
-  - match: "^https?://.*\\.amap\\.com/ws/shield/scene/recommend"
+  - match: "^https://m5\\.amap\\.com/ws/shield/search/new_hotword\\?"
     location: "http://reject-dict/"
-  - match: "^https?://.*\\.amap\\.com/uploadimg/\\w+\\.gif"
-    location: "http://reject-200/"
-  - match: "^https?://.*\\.amap\\.com/ws/valueadded/weather"
+  - match: "^https://m5\\.amap\\.com/ws/faas/amap-navigation/card-service-(?:car-end|route-plan)"
     location: "http://reject-dict/"
+  - match: "^https://m5\\.amap\\.com/ws/shield/search_poi/tips_adv\\?"
+    location: "http://reject-dict/"
+  - match: "^https://oss\\.amap\\.com/ws/banner/lists/\\?"
+    location: "http://reject-dict/"
+  - match: "^https://ai\\.amap\\.com/v1/ai_rec/"
+    location: "http://reject-dict/"
+  - match: "^https://m5\\.amap\\.com/ws/aos/main/page/product/list\\?"
+    location: "http://reject-dict/"
+  - match: "^https://m5\\.amap\\.com/ws/faas/amap-navigation/(?:main-page-assets|main-page-location|ridewalk-end-fc|usr-profile-fc/homeV2)"
+    location: "http://reject-dict/"
+  - match: "^https://m5\\.amap\\.com/ws/(?:mapapi/hint_text/offline_data|message/notice/list|shield/search/new_hotword)"
+    location: "http://reject-dict/"
+  - match: "^https://m5\\.amap\\.com/ws/shield/scene/recommend\\?"
+    location: "http://reject-dict/"
+  - match: "^https://m5\\.amap\\.com/ws/valueadded/weather/v2\\?"
+    location: "http://reject-dict/"
+  - match: "^https://sns\\.amap\\.com/ws/msgbox/pull_mp\\?"
+    location: "http://reject-dict/"
+  - match: "^https://m5\\.amap\\.com/ws/c3frontend/af-comment/contentNearbyCard\\?"
+    location: "http://reject-dict/"
+  - match: "^https://m5-zb\\.amap\\.com/ws/boss/(?:order/car/(?:feedback/get_card_questions|feedback/viptips|king_toolbox_car_bubble|remark/satisfactionConf|rights_information)|tips/onscene_visual_optimization)"
+    location: "http://reject-dict/"
+  - match: "^https://m5-zb\\.amap\\.com/ws/boss/(?:pay/web/paySuccess/info/request|transportation/diversion/resource/driving)"
+    location: "http://reject-dict/"
+
+body_rewrites:
+  - response_jq:
+      match: "^https://m5\\.amap\\.com/ws/shield/search_business/process/marketingOperationStructured\\?"
+      filter: "del(.data.commonMaterial, .data.tipsOperationLocation, .data.resourcePlacement)"
+  - response_jq:
+      match: "^https://m5\\.amap\\.com/ws/shield/search_poi/homepage\\?"
+      filter: "del(.history_tags)"
+  - response_jq:
+      match: "^https://m5-zb\\.amap\\.com/ws/sharedtrip/taxi/order_detail_car_tips\\?"
+      filter: "del(.data.carTips.data.popupInfo)"
 
 scriptings:
   - http_response:
-      name: "高德_amdc处理"
-      match: "^http://amdc\\.m\\.taobao\\.com"
-      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/Amdc.js"
-      body_required: true
-  - http_response:
-      name: "高德_底部tab栏角标"
-      match: "^https?://.*\\.amap\\.com/ws/message/notice/list"
+      name: "移除路线规划推广"
+      match: "^https://m5\\.amap\\.com/ws/aos/perception/publicTravel/beforeNavi\\?"
       script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/Amap.js"
       body_required: true
   - http_response:
-      name: "高德_首页右中广告"
-      match: "^https?://.*\\.amap\\.com/ws/shield/frogserver/aocs/updatable"
+      name: "移除路线规划、导航结束页推广"
+      match: "^https://m5\\.amap\\.com/ws/bus/plan/integrate\\?"
       script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/Amap.js"
       body_required: true
   - http_response:
-      name: "高德_附近页面"
-      match: "^https?://.*\\.amap\\.com/ws/shield/search/nearbyrec_smart"
+      name: "移除导航详情页底部酒店、处理附近页"
+      match: "^https://m5\\.amap\\.com/ws/c3frontend/(?:af-(?:hotel|launch)/page/main|af-nearby/nearby)"
       script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/Amap.js"
       body_required: true
   - http_response:
-      name: "高德_打车页面处理"
-      match: "^https?://.*\\.amap\\.com/ws/promotion-web/resource"
+      name: "移除路线规划推广"
+      match: "^https://m5\\.amap\\.com/ws/perception/drive/(?:routeInfo|routePlan)"
       script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/Amap.js"
       body_required: true
   - http_response:
-      name: "高德_首页底部处理"
-      match: "^https?://.*\\.amap\\.com/ws/faas/amap-navigation/main-page"
+      name: "移除搜索栏推广"
+      match: "^https://m5\\.amap\\.com/ws/shield/search_bff/hotword\\?"
       script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/Amap.js"
       body_required: true
   - http_response:
-      name: "高德_开屏广告"
-      match: "^https?://.*\\.amap\\.com/ws/valueadded/alimama/splash_screen"
+      name: "移除搜索详情页推广"
+      match: "^https://m5\\.amap\\.com/ws/shield/search_poi/(?:mps|search/sp|sug|tips_operation_location)"
       script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/Amap.js"
       body_required: true
   - http_response:
-      name: "高德_首页顶部推广"
-      match: "^https?://.*\\.amap\\.com/ws/msgbox/pull"
+      name: "移除首页推广"
+      match: "^https://m5\\.amap\\.com/ws/faas/amap-navigation/(?:card-service-plan-home|main-page)"
       script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/Amap.js"
       body_required: true
   - http_response:
-      name: "高德_我的页面"
-      match: "^https?://.*\\.amap\\.com/ws/shield/dsp/profile/index/nodefaas"
+      name: "移除首页推广"
+      match: "^https://m5\\.amap\\.com/ws/shield/frogserver/aocs/updatable/1\\?"
       script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/Amap.js"
       body_required: true
   - http_response:
-      name: "高德_搜索框热词"
-      match: "^https?://.*\\.amap\\.com/ws/shield/search/new_hotword"
+      name: "移除我的页面推广"
+      match: "^https://m5\\.amap\\.com/ws/shield/dsp/profile/index/nodefaasv3\\?"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/Amap.js"
+      body_required: true
+  - http_response:
+      name: "移除附近页推广"
+      match: "^https://m5\\.amap\\.com/ws/shield/search/nearbyrec_smart\\?"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/Amap.js"
+      body_required: true
+  - http_response:
+      name: "移除开屏广告"
+      match: "^https://m5\\.amap\\.com/ws/valueadded/alimama/splash_screen\\?"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/Amap.js"
+      body_required: true
+  - http_response:
+      name: "移除打车页推广卡片、弹窗"
+      match: "^https://m5-zb\\.amap\\.com/ws/boss/(?:car/order/content_info|order_web/friendly_information)"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/Amap.js"
+      body_required: true
+  - http_response:
+      name: "移除打车页红点角标、天气图标"
+      match: "^https://m5-zb\\.amap\\.com/ws/promotion-web/resource(/home)?\\?"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/Amap.js"
+      body_required: true
+  - http_response:
+      name: "移除导航详情页推广"
+      match: "^https://(?:info|m5)\\.amap\\.com/ws/shield/search/(?:common/coupon/info|poi/detail)"
       script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/Amap.js"
       body_required: true
 
 mitm:
   hostnames:
-    - "m5.amap.com"
-    - "m5-zb.amap.com"
-    - "center.amap.com"
-    - "amap-aos-info-nogw.amap.com"
-    - "ai.amap.com"
-    - "amdc.m.taobao.com"
+    - "*.amap.com"
