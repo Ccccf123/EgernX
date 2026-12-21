@@ -1,0 +1,43 @@
+# NAME: Meta
+# DESC: WhatsApp + Instagram + Threads + Facebook + Messenger + Quest，不含 Muse / Meta AI
+# TOTAL: 32
+domain_set:
+  - fbcdn-a.akamaihd.net
+domain_suffix_set:
+  # WhatsApp
+  - whatsapp.com
+  - whatsapp.net
+  - wa.me
+  - whatsapp.biz
+  # Instagram / Threads
+  - instagram.com
+  - cdninstagram.com
+  - igcdn.com
+  - instagr.am
+  - ig.me
+  - oninstagram.com
+  - threads.net
+  - threads.com
+  # Facebook / Messenger
+  - facebook.com
+  - facebook.net
+  - fb.com
+  - fb.me
+  - fb.watch
+  - fb.gg
+  - messenger.com
+  - fbmessenger.com
+  - m.me
+  # CDN / 基础设施
+  - fbcdn.net
+  - fbcdn.com
+  - fbsbx.com
+  - fbsbx.net
+  - tfbnw.net
+  - facebook.com.edgesuite.net
+  - facebook.com.edgekey.net
+  # Meta / Quest / Workplace
+  - meta.com
+  - oculus.com
+  - oculuscdn.com
+  - workplace.com
