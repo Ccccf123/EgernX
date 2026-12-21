@@ -1,0 +1,16 @@
+name: "萤石云"
+description: "萤石云去广告（最小版：仅已知广告接口），需开启 MITM 并信任证书。未找到现行完整公开规则。"
+author: "Egern 格式整理"
+
+url_rewrites:
+  # 广告接口（用户抓包实测）
+  - match: "^https?://api\\.ys7\\.com/v3/clouds/cloudbiz/getAdvertisingBySpaceId"
+    location: "http://reject-dict/"
+  # 公开配置中的萤石云广告接口
+  - match: "^https?://i\\.ys7\\.com/api/ads"
+    location: "http://reject/"
+
+mitm:
+  hostnames:
+    - "api.ys7.com"
+    - "i.ys7.com"

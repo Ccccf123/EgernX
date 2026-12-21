@@ -1,0 +1,144 @@
+name: "网易云音乐"
+description: "网易云音乐净化，需开启 MITM 并信任证书。由墨鱼版重写转换。"
+author: "@ddgksf2013（墨鱼手记），Egern 格式转换"
+
+url_rewrites:
+  # 活动推广@ddgksf2013
+  - match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/content/activity/music/jar/template/list"
+    location: "http://reject-200/"
+  # 启动领VIP弹窗@ddgksf2013
+  - match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/sp/flow/popup/query"
+    location: "http://reject-200/"
+  # 优惠券@ddgksf2013
+  - match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/vipmall/couponcfg/get"
+    location: "http://reject-200/"
+  # 活动推广@ddgksf2013
+  - match: "^https?://interface(\\d)?\\.music\\.163\\.com/w?eapi/(resource-exposure/)?activity"
+    location: "http://reject-200/"
+  # 评论区插入推广@ddgksf2013
+  - match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/comment/feed/inserted/resources"
+    location: "http://reject-200/"
+  # 购买实体专辑@ddgksf2013
+  - match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/resource-exposure/config"
+    location: "http://reject-200/"
+
+scriptings:
+  - http_response:
+      name: "底部Tab"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/link/home/framework/tab"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "发现页"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/link/page/discovery/resource/show"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "首推荐页"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/link/page/rcmd/resource/show"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "软件更新"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/ios/upgrade/get"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "搜索默认填词"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/search/default/keyword/list"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "猜你喜欢"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/search/rcmd/keyword/get"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "搜索下方Chart"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/search/chart/list"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "搜索Chart"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/search/chart/detail"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "相关搜索"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/search/suggest/keyword/get"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "特殊词"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/search/specialkeyword/get"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "广告加载"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/ad/loading/get"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "广告实时"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/ad/loading/current"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "广告Get"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/ad/get"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "插入广告"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/link/position/show/resource"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "歌单顶部广告"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/link/scene/show/resource"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "弹窗免费听歌"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/vip/cashier/tspopup/get"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "侧栏账户"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/vipnewcenter/app/resource/newaccountpage"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "侧栏推广"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/side-bar/mini-program/music-service/account"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "侧边VIP推广"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/delivery/deliver"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "侧边浮层"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/delivery/batch-deliver"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "侧边兑换黑胶Tips"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/yunbei/account/entrance/get"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "侧边创作福利"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/creator/musician/reminder/message/get"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+  - http_response:
+      name: "评论区插入推广"
+      match: "^https?://interface(\\d)?\\.music\\.163\\.com/e?api/batch"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/NeteaseCloudMusic.js"
+      body_required: true
+
+mitm:
+  hostnames:
+    - "interface*.music.163.com"

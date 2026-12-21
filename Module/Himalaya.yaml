@@ -1,0 +1,94 @@
+name: "喜马拉雅"
+description: "喜马拉雅净化，需开启 MITM 并信任证书。如广告仍在请清缓存或卸载重装。由墨鱼版重写转换。"
+author: "@ddgksf2013（墨鱼手记），Egern 格式转换"
+
+url_rewrites:
+  # XiMaLaYa_喜马拉雅_修复轮播Ad失效Bug@ddgksf2013
+  - match: "^https?://.*\\.xima.*\\.com/discovery-feed/focus/queryF"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_播放页_Live@ddgksf2013
+  - match: "^https?://.*\\.xima.*\\.com/mobile-playpage/view/"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_MyInfo红点提醒@ddgksf2013
+  - match: "^https?://.*\\.xima.*\\.com/chaos-notice-web/v1/message/preview/list"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_屏蔽大红包Tips@ddgksf2013
+  - match: "^https?://.*\\.xima.*\\.com/social-web/bottomTabs/dynamicEntrance/status"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_屏蔽gif弹窗Ad@ddgksf2013
+  - match: "^https?://.*\\.xmcdn\\.com/\\w{8}/\\w{4}-\\w{16}/.+gif$"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_gslb@ddgksf2013
+  - match: "^https?://gslb.*\\.xima.*\\.com/"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_屏蔽Aged请求@ddgksf2013
+  - match: "^https?://.*\\.xima.*\\.com/(dog-portal/checkOld|(child-mobile/child|aged-mobile/aged)/mode/query)"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_部分Tab弹窗@ddgksf2013
+  - match: "^https?://.*\\.xima.*\\.com/discovery-feed/isShowUserGiftPendant"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_屏蔽红点提示@ddgksf2013
+  - match: "^https?://.*\\.xima.*\\.com/mobile-user/unread"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_屏蔽minor请求@ddgksf2013
+  - match: "^https?://.*\\.xima.*\\.com/mobile-user/minorProtection/pop"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_屏蔽隐私搜集@ddgksf2013
+  - match: "^https?://.*\\.xima.*\\.com/collector/xl/v\\d"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_屏蔽版本更新@ddgksf2013
+  - match: "^https?://.*\\.xima.*\\.com/butler-portal/versionCheck"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_屏蔽开屏广告@ddgksf2013
+  - match: "^https?://(adse\\.wsa|adse|adbehavior|xdcs-collector)\\.xima.*\\.com/.*"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_屏蔽位置请求@ddgksf2013
+  - match: "^https?://.*\\.xima.*\\.com/mobile/discovery/v\\d/location"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_屏蔽热搜词@ddgksf2013
+  - match: "^https?://.*\\.xima.*\\.com/(hub/)?hotWord"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_屏蔽热搜board@ddgksf2013
+  - match: "^https?://.*\\.xima.*\\.com/(hub/)?hotWordBillboard"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_屏蔽搜索框定时_Ad@ddgksf2013
+  - match: "^https?://.*\\.xima.*\\.com/(hub)?guideWord"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_屏蔽实时Ad请求@ddgksf2013
+  - match: "^https?://.*\\.xima.*\\.com/api/v\\d/adRealTime"
+    location: "http://reject/"
+  # XiMaLaYa_喜马拉雅_屏蔽ting_Ad@ddgksf2013
+  - match: "^https?://.*\\.xima.*\\.com/ting/(loading|feed|home)?"
+    location: "http://reject/"
+
+scriptings:
+  - http_response:
+      name: "XiMaLaYa_喜马拉雅_首页顶部去除直播"
+      match: "^https?://.*\\.xima.*\\.com/discovery-category/customCategories"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Himalaya.js"
+      body_required: true
+  - http_response:
+      name: "XiMaLaYa_喜马拉雅_屏蔽首页横幅_Ad"
+      match: "^https?://.*\\.xima.*\\.com/focus-mobile/focusPic"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Himalaya.js"
+      body_required: true
+  - http_response:
+      name: "XiMaLaYa_喜马拉雅_屏蔽首页动态_Ad"
+      match: "^https?://.*\\.xima.*\\.com/discovery-feed/v\\d/mix"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Himalaya.js"
+      body_required: true
+  - http_response:
+      name: "XiMaLaYa_喜马拉雅_屏蔽Tab页滚动_Ad"
+      match: "^https?://.*\\.xima.*\\.com/discovery-category/v\\d/category"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Himalaya.js"
+      body_required: true
+  - http_response:
+      name: "XiMaLaYa_喜马拉雅_去除我的页面Ad_Tag"
+      match: "^https?://.*\\.xima.*\\.com/mobile-user/v\\d/homePage"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Himalaya.js"
+      body_required: true
+
+mitm:
+  hostnames:
+    - "*.xima*.*"
+    - "*.xmcdn.*"

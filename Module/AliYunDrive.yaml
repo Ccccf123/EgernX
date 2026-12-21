@@ -1,0 +1,23 @@
+name: "阿里云盘"
+description: "阿里云盘净化（首页推广/活动），需开启 MITM 并信任证书。仅保留净化部分。"
+author: "@ddgksf2013（墨鱼手记），Egern 格式转换"
+
+url_rewrites:
+  - match: "^https?://member\\.(aliyundrive|alipan)\\.com/v1/users/onboard_list"
+    location: "http://reject/"
+  - match: "^https?://api\\.(aliyundrive|alipan)\\.com/adrive/v2/backup/device"
+    location: "http://reject/"
+
+scriptings:
+  - http_response:
+      name: "阿里云盘首页净化"
+      match: "^https?://api\\.(aliyundrive|alipan)\\.com/apps/v\\d/users/(apps|home)/widgets$"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/AliYunDrive.js"
+      body_required: true
+
+mitm:
+  hostnames:
+    - "api.aliyundrive.com"
+    - "api.alipan.com"
+    - "member.aliyundrive.com"
+    - "member.alipan.com"

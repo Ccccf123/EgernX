@@ -1,0 +1,19 @@
+name: "12306"
+description: "12306去广告，需开启 MITM 并信任证书。由墨鱼版脚本转换。"
+author: "@ddgksf2013（墨鱼手记），Egern 格式转换"
+
+rules:
+  - domain:
+      match: "ad.12306.cn"
+      policy: DIRECT
+
+scriptings:
+  - http_request:
+      name: "12306去广告"
+      match: "^https?://ad\\.12306\\.cn/ad/ser/getAdList"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/12306.js"
+      body_required: true
+
+mitm:
+  hostnames:
+    - "ad.12306.cn"

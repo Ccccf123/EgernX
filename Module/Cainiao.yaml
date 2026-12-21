@@ -1,0 +1,62 @@
+name: "菜鸟"
+description: "菜鸟净化，需开启 MITM 并信任证书。使用前请卸载菜鸟APP，挂载模块后再装回。由墨鱼版重写转换。"
+author: "@ddgksf2013（墨鱼手记），Egern 格式转换"
+
+url_rewrites:
+  # 菜鸟裹裹_通用广告请求@ddgksf2013
+  - match: "^https?://[a-zA-Z0-9_.-]+\\.cainiao\\.com/gw/mtop\\.cainiao\\.guoguo\\.nbnetflow\\.ads\\.(?!.*_home)"
+    location: "http://reject-200/"
+  # 菜鸟裹裹_通用广告请求@ddgksf2013
+  - match: "^https?://[a-zA-Z0-9_.-]+\\.cainiao\\.com/gw/mtop\\.cainiao\\.guoguo\\.nbnetflow\\.ads\\.mshow\\.cn"
+    location: "http://reject-200/"
+  # 菜鸟裹裹_首页底部商品推广@ddgksf2013
+  - match: "^https?://[a-zA-Z0-9_.-]+\\.cainiao\\.com/gw/mtop\\.cainiao\\.nbcps\\.presentation\\.fetch\\.cn"
+    location: "http://reject-200/"
+  # 菜鸟裹裹_底部角标推广@ddgksf2013
+  - match: "^https?://[a-zA-Z0-9_.-]+\\.cainiao\\.com/gw/mtop\\.cainiao\\.app\\.home\\.v\\d+\\.bottom\\.area"
+    location: "http://reject-200/"
+  # 菜鸟裹裹_支付宝小程序_通用广告请求@ddgksf2013
+  - match: "^https?://[a-zA-Z0-9_.-]+\\.taobao\\.com/gw/mtop\\.cainiao\\.guoguo\\.nbnetflow\\.ads\\."
+    location: "http://reject-200/"
+  # 菜鸟裹裹_支付宝小程序_底部商品推广新@ddgksf2013
+  - match: "^https?://[a-zA-Z0-9_.-]+\\.taobao\\.com/gw/mtop\\.alimama\\.abyss\\.unionpage\\.get"
+    location: "http://reject-200/"
+  # 菜鸟裹裹_支付宝小程序_底部商品推广旧@ddgksf2013
+  - match: "^https?://[a-zA-Z0-9_.-]+\\.taobao\\.com/gw/mtop\\.cainiao\\.adx\\.flyad\\.getad"
+    location: "http://reject-200/"
+  # 菜鸟裹裹_支付宝小程序_匿名选择@ddgksf2013
+  - match: "^https?://[a-zA-Z0-9_.-]+\\.taobao\\.com/gw/mtop\\.cainiao\\.nbmensa\\.research\\.researchservice\\.consultmerge"
+    location: "http://reject-200/"
+
+scriptings:
+  - http_response:
+      name: "菜鸟裹裹_amdc处理"
+      match: "^http://amdc\\.m\\.taobao\\.com"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Amdc.js"
+      body_required: true
+  - http_response:
+      name: "菜鸟裹裹_我的页面去除推广[卸载重装]"
+      match: "^https?://[a-zA-Z0-9_.-]+\\.cainiao\\.com/gw/mtop\\.cainiao\\.app\\.e2e\\.engine\\.page\\.fetch"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Cainiao.js"
+      body_required: true
+  - http_response:
+      name: "菜鸟裹裹_首页中部的问邻居推广"
+      match: "^https?://[a-zA-Z0-9_.-]+\\.cainiao\\.com/gw/mtop\\.cainiao\\.nbpresentation\\.homepage\\.merge\\.get\\.cn"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Cainiao.js"
+      body_required: true
+  - http_response:
+      name: "菜鸟裹裹_首页中部的惊喜福利推广"
+      match: "^https?://[a-zA-Z0-9_.-]+\\.cainiao\\.com/gw/mtop\\.cainiao\\.nbpresentation\\.protocol\\.homepage\\.get\\.cn"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Cainiao.js"
+      body_required: true
+  - http_response:
+      name: "菜鸟裹裹_搜索框下方今日好物推荐"
+      match: "^https?://[a-zA-Z0-9_.-]+\\.cainiao\\.com/gw/mtop\\.cainiao\\.adkeyword"
+      script_url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Cainiao.js"
+      body_required: true
+
+mitm:
+  hostnames:
+    - "*.cainiao.com"
+    - "guide-acs.m.taobao.com"
+    - "acs4miniapp-inner.m.taobao.com"
