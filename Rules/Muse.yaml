@@ -1,0 +1,21 @@
+# NAME: MetaAi
+# DESC: Muse + Meta AI，须排在 Meta.yaml 之前引用
+# TOTAL: 16
+domain_set:
+  - developer.meta.com
+  - ai.developer.meta.com
+  - llama.developer.meta.com
+  - genai-hatch-realtime.facebook.com
+  - meta-ai-realtime.facebook.com
+  - ar-genai.graph.meta.com
+  - imagine.meta.com
+domain_suffix_set:
+  - muse.ai
+  - metaaivm.com
+  - metaaiusercontent.com
+  - meta.ai
+  - ai.meta.com
+  - aidemos.meta.com
+  - llama.com
+  - llamameta.net
+  - vibes.ai
