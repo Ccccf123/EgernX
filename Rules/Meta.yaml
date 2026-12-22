@@ -1,6 +1,6 @@
 # NAME: Meta
 # DESC: WhatsApp + Instagram + Threads + Facebook + Messenger + Quest，不含 Muse / Meta AI
-# TOTAL: 32
+# TOTAL: 33
 domain_set:
   - fbcdn-a.akamaihd.net
 domain_suffix_set:
