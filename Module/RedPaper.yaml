@@ -19,19 +19,19 @@ url_rewrites:
 body_rewrites:
   - response_jq:
       match: "^https://edith\\.xiaohongshu\\.com/api/sns/v1/search/banner_list$"
-      filter: "if ((getpath([]) // {}) | has(\"data\")) then (setpath([\"data\"]; \"{}\")) else . end"
+      filter: "if ((getpath([]) // {}) | has(\"data\")) then (setpath([\"data\"]; {})) else . end"
   - response_jq:
       match: "^https://edith\\.xiaohongshu\\.com/api/sns/v1/search/hot_list$"
-      filter: "if ((getpath([\"data\"]) // {}) | has(\"items\")) then (setpath([\"data\",\"items\"]; \"[]\")) else . end"
+      filter: "if ((getpath([\"data\"]) // {}) | has(\"items\")) then (setpath([\"data\",\"items\"]; [])) else . end"
   - response_jq:
       match: "^https://edith\\.xiaohongshu\\.com/api/sns/v4/search/hint"
-      filter: "if ((getpath([\"data\"]) // {}) | has(\"hint_words\")) then (setpath([\"data\",\"hint_words\"]; \"[]\")) else . end"
+      filter: "if ((getpath([\"data\"]) // {}) | has(\"hint_words\")) then (setpath([\"data\",\"hint_words\"]; [])) else . end"
   - response_jq:
       match: "^https://edith\\.xiaohongshu\\.com/api/sns/v4/search/trending\\?"
-      filter: "if ((getpath([\"data\"]) // {}) | has(\"queries\")) then (setpath([\"data\",\"queries\"]; \"[]\")) else . end"
+      filter: "if ((getpath([\"data\"]) // {}) | has(\"queries\")) then (setpath([\"data\",\"queries\"]; [])) else . end"
   - response_jq:
       match: "^https://edith\\.xiaohongshu\\.com/api/sns/v4/search/trending\\?"
-      filter: "if ((getpath([\"data\"]) // {}) | has(\"hint_word\")) then (setpath([\"data\",\"hint_word\"]; \"{}\")) else . end"
+      filter: "if ((getpath([\"data\"]) // {}) | has(\"hint_word\")) then (setpath([\"data\",\"hint_word\"]; {})) else . end"
 
 scriptings:
   - http_response:

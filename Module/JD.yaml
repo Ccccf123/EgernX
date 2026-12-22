@@ -54,13 +54,6 @@ scriptings:
     match: ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(?:deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome)
     script_url: https://kelee.one/Resource/JavaScript/JD/JD_remove_ads.js
     body_required: true
-- http_response:
-    name: '[京东]移除京东极速版广告'
-    match: ^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=lite_advertising
-    script_url: https://loon.103516.xyz/Script/CommonScript/replace-body.js
-    env:
-      _compat.$argument: jdLiteAdvertisingVO -> sooyaaabo
-    body_required: true
 mitm:
   hostnames:
     includes:

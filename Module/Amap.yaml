@@ -1,7 +1,6 @@
 name: "高德地图"
 description: "缺德地图有治了。需开启 MITM 并信任证书。由 Loon 插件完整转换。"
 author: "RuCu6, kokoryh，Egern 格式转换"
-icon: "https://rucu6.pages.dev/Icons/app/amap.png"
 
 url_rewrites:
   # 移除广告下发请求（原规则带 User-Agent 条件，Egern 无对应条件，按 URL 拦截）
