@@ -811,16 +811,6 @@ map_locals:
   headers:
     Content-Type: application/json
   body: '{}'
-- match: (?i)^https:\/\/p0\.pipi\.cn\/(?:adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.(?:jpe?g|png)\?(?:[^#?&]+&)*imageMogr2\/thumbnail\/(?:860x0|880x0|!165x165|!1049x1169)
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
-- match: (?i)^https:\/\/p0\.pipi\.cn\/(?:adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.jpe?g\?(?:[^#?&]+&)*imageMogr2\/quality\/
-  status_code: 200
-  headers:
-    Content-Type: application/json
-  body: '{}'
 - match: (?i)^http:\/\/app-cdn\.2q10\.com\/app\/ical\/honored\?
   status_code: 200
   headers:
