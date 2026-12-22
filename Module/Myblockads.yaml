@@ -736,9 +736,6 @@ body_rewrites:
     match: (?i)^https:\/\/mme\.api\.moji\.com\/json\/entrance\/list$
     filter: del(.entrance_region_res_list[] | select(.region_name == "皇冠区域" or .region_name == "banner区")) | .entrance_region_res_list[].entrance_res_list |= if . then map(select(.entrance_name | . != "墨迹钱包" and . != "墨圈")) else . end
 - response_jq:
-    match: (?i)^https:\/\/gql(-fed)?\.reddit\.com
-    filter: jq-path=https://rucu6.pages.dev/JQLang/reddit.jq
-- response_jq:
     match: (?i)^https:\/\/api\.xiachufang\.com\/v2\/homepage\/paged_waterfall_recommendations\.json
     filter: .multiplex_cells |= map(select(.recommendation_cell.label != "广告"))
 - response_jq:
@@ -1027,90 +1024,6 @@ map_locals:
 - match: (?i)^https:\/\/wallet\.95516\.com(:10533)?\/s\/wl\/icon\/large\/1
   status_code: 404
   body: ''
-scriptings:
-- http_request:
-    name: 12306_splash
-    match: (?i)^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$
-    script_url: https://rucu6.pages.dev/Scripts/12306.js
-    body_required: true
-- http_request:
-    name: 12306_ads
-    match: (?i)^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$
-    script_url: https://rucu6.pages.dev/Scripts/header.js
-- http_response:
-    name: taobao_1
-    match: (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get)
-    script_url: https://rucu6.pages.dev/Scripts/myblockads.js
-    body_required: true
-- http_response:
-    name: taobao_2
-    match: (?i)^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json
-    script_url: https://rucu6.pages.dev/Scripts/myblockads.js
-    body_required: true
-- http_response:
-    name: aliyun_mine
-    match: (?i)^https:\/\/(biz)?api\.alipan\.com\/apps\/v\d\/users?\/home\/(?:news|widgets)
-    script_url: https://rucu6.pages.dev/Scripts/adrive.js
-    body_required: true
-- http_response:
-    name: aliyun_board
-    match: (?i)^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list
-    script_url: https://rucu6.pages.dev/Scripts/adrive.js
-    body_required: true
-- http_response:
-    name: caoliu
-    match: (?i)^https:\/\/2023\.redircdn\.com\/web\/mob_post\.js\?
-    script_url: https://rucu6.pages.dev/Scripts/myblockads.js
-    body_required: true
-- http_response:
-    name: changyuan
-    match: (?i)^https:\/\/www\.washpayer\.com\/user\/message\/equipmentPara\?
-    script_url: https://rucu6.pages.dev/Scripts/changyuan.js
-    body_required: true
-- http_response:
-    name: coolapk
-    match: (?i)^https:\/\/api\.coolapk\.com\/v6\/(?:feed\/detail|feed\/replyList|page\/dataList|main\/dataList|main\/indexV8|main\/init)
-    script_url: https://rucu6.pages.dev/Scripts/coolapk.js
-    body_required: true
-- http_response:
-    name: kg_gateway
-    match: (?i)^https:\/\/gateway\.kugou\.com\/(?:adp\/ad\/v1\/mine_top_banner|ads\.gateway\/v2\/home_card)
-    script_url: https://rucu6.pages.dev/Scripts/kugou.js
-    body_required: true
-- http_response:
-    name: kg_linkcn
-    match: (?i)^https?:\/\/adserviceretry\.kglink\.cn\/v\d\/mobile\w+
-    script_url: https://rucu6.pages.dev/Scripts/kugou.js
-    body_required: true
-- http_response:
-    name: wechat
-    match: (?i)^https\:\/\/(?:weixin110\.qq|security\.wechat)\.com\/cgi-bin\/mmspamsupport-bin\/newredirectconfirmcgi\?
-    script_url: https://rucu6.pages.dev/Scripts/wechat.js
-    body_required: true
-- http_response:
-    name: mi_mall
-    match: (?i)^https:\/\/api\.m\.mi\.com\/v1\/app\/start
-    script_url: https://rucu6.pages.dev/Scripts/myblockads.js
-    body_required: true
-- http_response:
-    name: thunder
-    match: (?i)^https:\/\/api-gateway-pan\.xunlei\.com\/content\/v1\/aggregate\/info\?
-    script_url: https://rucu6.pages.dev/Scripts/myblockads.js
-    body_required: true
-- http_request:
-    name: abchina
-    match: (?i)^https:\/\/mobilepaas\.abchina\.com\.cn:441\/mgw\.htm$
-    script_url: https://rucu6.pages.dev/Scripts/header.js
-- http_response:
-    name: cloud139_1
-    match: (?i)^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/
-    script_url: https://rucu6.pages.dev/Scripts/cloud139.js
-    body_required: true
-- http_response:
-    name: cloud139_2
-    match: (?i)^https:\/\/jzts\.cmpassport\.com\/personalized\/getPushContent
-    script_url: https://rucu6.pages.dev/Scripts/cloud139.js
-    body_required: true
 mitm:
   hostnames:
     includes:
