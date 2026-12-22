@@ -118,9 +118,6 @@ rules:
     match: nsclick.baidu.com
     policy: REJECT
 - domain:
-    match: afd.baidu.com
-    policy: REJECT
-- domain:
     match: afdconf.baidu.com
     policy: REJECT
 - domain:
@@ -140,6 +137,21 @@ rules:
         match: pan.baidu.com
     - protocol:
         match: TCP
+    policy: REJECT
+- domain_suffix:
+    match: zzspider.com
+    policy: REJECT
+- domain:
+    match: a.bolinkpay.com
+    policy: REJECT
+- domain:
+    match: tsad.bolink.club
+    policy: REJECT
+- domain:
+    match: a.bolink.club
+    policy: REJECT
+- url_regex:
+    match: ^https://[^/]+\.bolinkpay\.com/(unionapi/ad/(getadcommon|getZfdNewAd|pushZfbNewResult)|capp/api/information/(getAnXinAd|clickad)|capp/coupon/getPasswd3)(\?|$)
     policy: REJECT
 - domain:
     match: m.adyounger.com
@@ -230,9 +242,6 @@ rules:
     match: ads.vungle.com
     policy: REJECT
 - domain_suffix:
-    match: adservice.google.com
-    policy: REJECT
-- domain_suffix:
     match: adukwai.com
     policy: REJECT
 - domain_suffix:
@@ -254,9 +263,6 @@ rules:
     match: appsflyersdk.com
     policy: REJECT
 - domain_suffix:
-    match: googleadservices.com
-    policy: REJECT
-- domain_suffix:
     match: googleadsserving.cn
     policy: REJECT
 - domain_suffix:
@@ -276,9 +282,6 @@ rules:
     policy: REJECT
 - domain_suffix:
     match: ubixioe.com
-    policy: REJECT
-- domain_suffix:
-    match: unityads.unity3d.com
     policy: REJECT
 - domain_suffix:
     match: v.smtcdns.com
@@ -384,9 +387,6 @@ rules:
     policy: REJECT
 - domain:
     match: pagead2.googlesyndication-cn.com
-    policy: REJECT
-- domain:
-    match: pagead2.googlesyndication.com
     policy: REJECT
 - domain:
     match: s3a.pstatp.com
@@ -564,13 +564,7 @@ rules:
     match: adsmind.apdcdn.tc.qq.com
     policy: REJECT
 - domain:
-    match: adsmind.gdtimg.com
-    policy: REJECT
-- domain:
     match: adsmind.tc.qq.com
-    policy: REJECT
-- domain:
-    match: adsmind.ugdtimg.com
     policy: REJECT
 - domain:
     match: adstats.tencentvideo.com
@@ -600,22 +594,13 @@ rules:
     match: pgdt.gtimg.com
     policy: REJECT
 - domain:
-    match: pgdt.ugdtimg.com
-    policy: REJECT
-- domain:
     match: pro.bugly.qq.com
-    policy: REJECT
-- domain:
-    match: qzs.gdtimg.com
     policy: REJECT
 - domain:
     match: qzs.qq.com
     policy: REJECT
 - domain:
     match: rmonitor.qq.com
-    policy: REJECT
-- domain:
-    match: sdk.e.qq.com
     policy: REJECT
 - domain:
     match: sdkconfig.video.qq.com
@@ -655,9 +640,6 @@ rules:
     match: ads.service.kugou.com
     policy: REJECT
 - domain:
-    match: adserviceretry.kugou.com
-    policy: REJECT
-- domain:
     match: adsfile.bssdlbig.kugou.com
     policy: REJECT
 - domain:
@@ -686,9 +668,6 @@ rules:
     policy: REJECT
 - domain:
     match: splashimgbssdl.yun.kugou.com
-    policy: REJECT
-- domain:
-    match: tmead.y.qq.com
     policy: REJECT
 - and:
     match:
@@ -746,22 +725,422 @@ rules:
 - domain:
     match: yandexmetrica.com
     policy: REJECT
+body_rewrites:
+- response_jq:
+    match: (?i)^http:\/\/ad\.5tao5ai\.com\/common\/getReceipt\?
+    filter: delpaths([["payload","adInfo"]])
+- response_jq:
+    match: (?i)^https:\/\/www\.washpayer\.com\/common\/getReceipt
+    filter: delpaths([["payload","adInfo"]])
+- response_jq:
+    match: (?i)^https:\/\/mme\.api\.moji\.com\/json\/entrance\/list$
+    filter: del(.entrance_region_res_list[] | select(.region_name == "皇冠区域" or .region_name == "banner区")) | .entrance_region_res_list[].entrance_res_list |= if . then map(select(.entrance_name | . != "墨迹钱包" and . != "墨圈")) else . end
+- response_jq:
+    match: (?i)^https:\/\/gql(-fed)?\.reddit\.com
+    filter: jq-path=https://rucu6.pages.dev/JQLang/reddit.jq
+- response_jq:
+    match: (?i)^https:\/\/api\.xiachufang\.com\/v2\/homepage\/paged_waterfall_recommendations\.json
+    filter: .multiplex_cells |= map(select(.recommendation_cell.label != "广告"))
+- response_jq:
+    match: (?i)^https:\/\/api\.m\.mi\.com\/v1\/order\/expressView
+    filter: delpaths([["data","bottom","ad_info"]])
+- response_jq:
+    match: (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/(?:discovery|getBeforePageBanners)
+    filter: .data = []
+- response_jq:
+    match: (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/getHotSearchRank
+    filter: .data.tabs = []
+- response_jq:
+    match: (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/getSearchBeforePageConfig
+    filter: '.data = {aiSearchNewStyle: false, aiSearchTabEnable: false}'
+- response_jq:
+    match: (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/mainSearch
+    filter: .data.recProductList = []
+- response_jq:
+    match: (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/act\/mishopSearch\/searchInput
+    filter: '.data = [{jumpType: 5, width: 0, cornerMarker: "", params: {shadingWordId: "0"}, searchTitle: "", jumpUrl: "", height: 0}]'
+- response_jq:
+    match: (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/home\/v1\/index
+    filter: delpaths([["data","floors",0,"data","left_icon_config"]])
+- response_jq:
+    match: (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/home\/v1\/index
+    filter: delpaths([["data","floors",0,"data","right_icon_config"]])
+- response_jq:
+    match: (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/usercenter\/personalHome
+    filter: delpaths([["data","carouselAD"]])
+- response_jq:
+    match: (?i)^https:\/\/xiaomishop\.retail\.mi\.com\/mtop\/xiaomishop\/product\/info
+    filter: delpaths([["data","carouselAdInfo"]])
+- response_jq:
+    match: (?i)^https:\/\/xiaomishop\.retail\.mi\.com\/mtop\/xiaomishop\/product\/info
+    filter: delpaths([["data","product","floatWindow"]])
+- response_jq:
+    match: (?i)^https:\/\/conf-m-ssl\.xunlei\.com\/external\/[0-9-a-z]+\?
+    filter: delpaths([["values","me_config","common_service_list"]])
+map_locals:
+- match: (?i)^https:\/\/list-app-m\.i4\.cn\/(?:adclickcb|getHotSearchList|getopfstadinfo)\.xhtml
+  status_code: 404
+  body: ''
+- match: (?i)^https:\/\/(?:gw|heic)\.alicdn\.com\/imgextra\/i\d\/\d*\/?[\w!]+-\d-(?:octopus|tps)-(?:1080|1125)-\d{4}\.(?:jpg|png)_(?:1\d{3}|9\d{2})x(?:\d|1\d{3}|9\d{2})q[59]0
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimama\.etao\.config\.query\/.+?etao_advertise
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alimusic\.common\.mobileservice\.startinit
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryadvertise
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.crm\.screen\.(?:allresource|predict)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.o2o\.ad\.gateway\.get
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.activity\.querytmsresources
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.adx\.flyad\.getad
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.relationrecommend\.pailitaorecommend\.recommend
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:volvo\.secondfloor\.getconfig|shot\.resources\.load|wireless\.home\.(newface|splash)\.awesome\.get)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/api\.alipan\.com\/adrive\/v1\/file\/getTopFolders
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/member\.alipan\.com\/v2\/activity\/sign_in_luckyBottle
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/pan\.baidu\.com\/(?:act\/|aipic\/|aisearch\/|api\/getsyscfg\?|buy\/adx?\/|rest\/)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/www\.washpayer\.com\/(?:ad\/getBannerAd|ad\/user-adword|user\/getBannerList)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/oneapph5\.dongfeng-nissan\.com\.cn\/mb-gw\/(?:dndc-gateway\/nissan\/platform\/api\/advertisement\/app\/ad-content|ly-mp-iov-forwarding-service\/iov\/login\/advertapp\/listByCarSeries)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/(?:img|qnmob)3\.doubanio\.com\/view\/dale-online\/dale_ad\/public\/\w+
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/api\.douban\.com\/v2\/app_ads\/splash\w+
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/hfapp-service\.qweather\.net\/v2\.0\/app\/ad\/list\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/acs-m\.freshippo\.com\/gw\/mtop\.wdk\.render\.querysinglepage\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^http:\/\/image1\.ccb\.com\/newsinfo\/eBranch\/check\/(?:nf\/newfin\/activity|po\/poortheme\/activity)\/\w+\.png
+  status_code: 404
+  body: ''
+- match: (?i)^https:\/\/gab\.122\.gov\.cn\/eapp\/m\/sysquery\/adver
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/api\.coolapk\.com\/v6\/search\?.*type=hotSearch
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/p0\.pipi\.cn\/(?:adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.(?:jpe?g|png)\?(?:[^#?&]+&)*imageMogr2\/thumbnail\/(?:860x0|880x0|!165x165|!1049x1169)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/p0\.pipi\.cn\/(?:adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.jpe?g\?(?:[^#?&]+&)*imageMogr2\/quality\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^http:\/\/app-cdn\.2q10\.com\/app\/ical\/honored\?
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^http:\/\/wmapi\.meituan\.com\/api\/v7\/(?:loadInfo|openscreen|startpicture)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/flowplus\.meituan\.net\/v1\/mss_\w+\/linglong\/\d+\.jpg
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/img\.meituan\.net\/bizad\/bizad_brandCpt_\d+\.jpg
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/s3plus\.meituan\.net\/ocean-blk-index\/index\/blk_conf_\d+\.json
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/s3plus\.meituan\.net\/v1\/mss_\w+\/(?:brandcpt-vedio|waimai-alita)\/\w+\.zip$
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/s3plus\.meituan\.net\/v1\/mss_\w+\/nebulafile\/\w+
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/home\.mi\.com\/cgi-op\/api\/v1\/recommendation\/(?:banner|carousel\/banners|myTab|openingBanner)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/sns\.api\.moji\.com\/(?:forum|user\/dynamic_v[89]\/json)\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/a\.cpiccdn\.com\/config-center\/api\/configfile\/images\/\d{8}\/\d{13}_(?:(?:630|945|1035)_\d{2,4}|123_48|136_136|207_210|408_408|750_750|1125_\d{4})\.(gif|jpg|png)$
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/osg-service\.sgcc\.com\.cn:18600\/emss-pfa-appset-front\/bootpageoutter\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/mp\.weixin\.qq\.com\/mp\/(?:cps_product_info|getappmsgad|getbizbanner|jsmonitor|masonryfeed|relatedarticle|relatedsearchword)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/api\.xiachufang\.com\/v2\/ad\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/api\.m\.mi\.com\/(?:v1\/(?:app\/popup_info|home\/page_feed|home\/recommendBlank|misearch\/search_input|product\/recommendv2)|v2\/search\/search_default)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/(?:cart|home|personal)\/recommend
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/mf\/home\/v1\/feed
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/shop-api\.retail\.mi\.com\/mtop\/navi\/(?:rec\/merge\/|skywheel\/(?:homePage\/bottomFloatLayer|mishop\/splash|shop\/resourceAms|ucenter\/pendant|ucenter\/popup))
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/xiaomishop\.retail\.mi\.com\/mtop\/xiaomishop\/product\/compose
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/marketing-aibox\.v\.mitvos\.com\/(?:advertise|payGuide\/halfScreenMulti)\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/gateway\.sccncdn\.com\/app\/v2\/apiV2\/advertisement\/marke\/list\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/gateway\.starcharge\.com\/app\/(?:api\/advertisement|v2\/apiV2\/advertisement\/marke)\/list
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/api-shoulei-ssl\.xunlei\.com\/flowhub\/v1\/slots:batchGet
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/login-service\.mobile-bank\.psbc\.com\/sn10\/api\/public\/v1\/(?:getStartUpAdvPicture|qryPopInfo)\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/wallet\.95516\.com(:10533)?\/s\/wl\/icon\/large\/1
+  status_code: 404
+  body: ''
+scriptings:
+- http_request:
+    name: 12306_splash
+    match: (?i)^https:\/\/ad\.12306\.cn\/ad\/ser\/getAdList$
+    script_url: https://rucu6.pages.dev/Scripts/12306.js
+    body_required: true
+- http_request:
+    name: 12306_ads
+    match: (?i)^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm$
+    script_url: https://rucu6.pages.dev/Scripts/header.js
+- http_response:
+    name: taobao_1
+    match: (?i)^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(?:cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get)
+    script_url: https://rucu6.pages.dev/Scripts/myblockads.js
+    body_required: true
+- http_response:
+    name: taobao_2
+    match: (?i)^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json
+    script_url: https://rucu6.pages.dev/Scripts/myblockads.js
+    body_required: true
+- http_response:
+    name: aliyun_mine
+    match: (?i)^https:\/\/(biz)?api\.alipan\.com\/apps\/v\d\/users?\/home\/(?:news|widgets)
+    script_url: https://rucu6.pages.dev/Scripts/adrive.js
+    body_required: true
+- http_response:
+    name: aliyun_board
+    match: (?i)^https:\/\/member\.alipan\.com\/v1\/users\/onboard_list
+    script_url: https://rucu6.pages.dev/Scripts/adrive.js
+    body_required: true
+- http_response:
+    name: caoliu
+    match: (?i)^https:\/\/2023\.redircdn\.com\/web\/mob_post\.js\?
+    script_url: https://rucu6.pages.dev/Scripts/myblockads.js
+    body_required: true
+- http_response:
+    name: changyuan
+    match: (?i)^https:\/\/www\.washpayer\.com\/user\/message\/equipmentPara\?
+    script_url: https://rucu6.pages.dev/Scripts/changyuan.js
+    body_required: true
+- http_response:
+    name: coolapk
+    match: (?i)^https:\/\/api\.coolapk\.com\/v6\/(?:feed\/detail|feed\/replyList|page\/dataList|main\/dataList|main\/indexV8|main\/init)
+    script_url: https://rucu6.pages.dev/Scripts/coolapk.js
+    body_required: true
+- http_response:
+    name: kg_gateway
+    match: (?i)^https:\/\/gateway\.kugou\.com\/(?:adp\/ad\/v1\/mine_top_banner|ads\.gateway\/v2\/home_card)
+    script_url: https://rucu6.pages.dev/Scripts/kugou.js
+    body_required: true
+- http_response:
+    name: kg_linkcn
+    match: (?i)^https?:\/\/adserviceretry\.kglink\.cn\/v\d\/mobile\w+
+    script_url: https://rucu6.pages.dev/Scripts/kugou.js
+    body_required: true
+- http_response:
+    name: wechat
+    match: (?i)^https\:\/\/(?:weixin110\.qq|security\.wechat)\.com\/cgi-bin\/mmspamsupport-bin\/newredirectconfirmcgi\?
+    script_url: https://rucu6.pages.dev/Scripts/wechat.js
+    body_required: true
+- http_response:
+    name: mi_mall
+    match: (?i)^https:\/\/api\.m\.mi\.com\/v1\/app\/start
+    script_url: https://rucu6.pages.dev/Scripts/myblockads.js
+    body_required: true
+- http_response:
+    name: thunder
+    match: (?i)^https:\/\/api-gateway-pan\.xunlei\.com\/content\/v1\/aggregate\/info\?
+    script_url: https://rucu6.pages.dev/Scripts/myblockads.js
+    body_required: true
+- http_request:
+    name: abchina
+    match: (?i)^https:\/\/mobilepaas\.abchina\.com\.cn:441\/mgw\.htm$
+    script_url: https://rucu6.pages.dev/Scripts/header.js
+- http_response:
+    name: cloud139_1
+    match: (?i)^https:\/\/ad\.mcloud\.139\.com\/advertapi\/adv-filter\/
+    script_url: https://rucu6.pages.dev/Scripts/cloud139.js
+    body_required: true
+- http_response:
+    name: cloud139_2
+    match: (?i)^https:\/\/jzts\.cmpassport\.com\/personalized\/getPushContent
+    script_url: https://rucu6.pages.dev/Scripts/cloud139.js
+    body_required: true
 mitm:
   hostnames:
     includes:
     - ad.12306.cn
     - mobile.12306.cn
-    - list-app-m.i4.cn
-    - '*api.alipan.com'
-    - member.alipan.com
     - acs.m.taobao.com
-    - gw.alicdn.com
     - heic.alicdn.com
     - guide-acs.m.taobao.com
     - poplayer.template.alibaba.com
-    - pan.baidu.com
+    - '*api.alipan.com'
+    - member.alipan.com
+    - '*.bolinkpay.com'
     - 2023.redircdn.com
     - www.washpayer.com
+    - api.coolapk.com
+    - adserviceretry.kglink.cn
+    - gateway.kugou.com
+    - weixin110.qq.com
+    - security.wechat.com
+    - api.m.mi.com
+    - shop-api.retail.mi.com
+    - api-gateway-pan.xunlei.com
+    - mobilepaas.abchina.com.cn
+    - client.app.coc.10086.cn
+    - clientaccess.10086.cn
+    - ad.mcloud.139.com
+    - jzts.cmpassport.com
+    - list-app-m.i4.cn
+    - gw.alicdn.com
+    - pan.baidu.com
     - oneapph5.dongfeng-nissan.com.cn
     - api.douban.com
     - img3.doubanio.com
@@ -770,9 +1149,6 @@ mitm:
     - hfapp-service.qweather.net
     - acs-m.freshippo.com
     - gab.122.gov.cn
-    - api.coolapk.com
-    - adserviceretry.kglink.cn
-    - gateway.kugou.com
     - p0.pipi.cn
     - mme.api.moji.com
     - sns.api.moji.com
@@ -786,19 +1162,11 @@ mitm:
     - osg-service.sgcc.com.cn
     - api.xiachufang.com
     - mp.weixin.qq.com
-    - weixin110.qq.com
-    - security.wechat.com
     - marketing-aibox.v.mitvos.com
-    - api.m.mi.com
-    - shop-api.retail.mi.com
     - xiaomishop.retail.mi.com
     - gateway.sccncdn.com
     - gateway.starcharge.com
-    - api-gateway-pan.xunlei.com
     - api-shoulei-ssl.xunlei.com
     - conf-m-ssl.xunlei.com
     - login-service.mobile-bank.psbc.com
     - wallet.95516.com
-    - mobilepaas.abchina.com.cn
-    - ad.mcloud.139.com
-    - jzts.cmpassport.com
