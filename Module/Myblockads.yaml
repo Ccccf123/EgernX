@@ -904,6 +904,16 @@ map_locals:
 - match: (?i)^https:\/\/wallet\.95516\.com(:10533)?\/s\/wl\/icon\/large\/1
   status_code: 404
   body: ''
+- match: (?i)^https:\/\/p0\.pipi\.cn\/(?:adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.(?:jpe?g|png)\?(?:[^#?&]+&)*imageMogr2\/thumbnail\/(?:860x0|880x0|!165x165|!1049x1169)
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
+- match: (?i)^https:\/\/p0\.pipi\.cn\/(?:adAdmin|mediaplus\/maoyantong_ads_fe)\/\w+\.jpe?g\?(?:[^#?&]+&)*imageMogr2\/quality\/
+  status_code: 200
+  headers:
+    Content-Type: application/json
+  body: '{}'
 mitm:
   hostnames:
     includes:
@@ -946,3 +956,4 @@ mitm:
     - gateway.sccncdn.com
     - gateway.starcharge.com
     - wallet.95516.com
+    - p0.pipi.cn
