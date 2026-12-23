@@ -88,6 +88,12 @@ rules:
     match: ^https?:\/\/capi\.lkcoffee\.com\/resource\/m\/ad\/deviceReport
     policy: REJECT
 scriptings:
+- http_request:
+    name: 瑞幸咖啡登录态同步
+    match: ^https?://capi\.lkcoffee\.com/resource/m/(?:sys/(?:(?:homePage|menu)/contactor/modules|(?:homePage/)?common/modules)|user/alipay/)
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/LuckinCoffee.js
+    body_required: true
+    timeout: 5
 - http_response:
     name: 瑞幸咖啡净化
     match: ^https?:\/\/(?:e?capi|capisk)\.lkcoffee\.com\/resource\/(m\/(gatekeeper\/batchmodulecontrol|sys\/(config\/value|app\/(adposNew|carousel)|(homePage|menu)\/contactor\/modules|(homePage\/)?common\/modules|visual\/effect\/modules|base\/myLittleLuck)|aigc\/showAIButton|eorder\/product\/popHomepageFeedList|activity\/newDormantUser|promotion\/giftCard\/topPage|growUp\/calendarList)|core\/(v3\/product\/menuAdditional|v2\/menu\/recommenderScene)|user\/task\/taskMenuPushBar|seckill\/ar\/campaignBaseInfo)(\?|$)
