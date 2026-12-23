@@ -1,0 +1,59 @@
+name: YouTube 自动增强
+description: 去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与独立翻译。需开启 MITM 并信任证书。由 ZenmoFeiShi Qx 版转换（2026-12-16 稳定版）。
+author: ZenmoFeiShi，Egern 格式转换
+url_rewrites:
+- match: ^https?://[\w-]+\.googlevideo\.com/(?!dclk_video_ads).+?&ctier=L(&.+?),ctier,(.+)
+  location: https://$1$2$3
+- match: ^https?://[\w-]+\.googlevideo\.com/(?!(dclk_video_ads|videoplayback\?|initplayback(?:\?|$))).+[?&]oad(?:=|&|$)
+  location: http://reject-200/
+- match: ^https?://(www|s)\.youtube\.com/api/stats/ads
+  location: http://reject-200/
+- match: ^https?://(www|s)\.youtube\.com/(pagead|ptracking)
+  location: http://reject-200/
+- match: ^https?://s\.youtube\.com/api/stats/qoe\?adcontext
+  location: http://reject-200/
+- match: ^https?://youtubei\.googleapis\.com/youtubei/v1/player/ad_break(?:\?.*)?$
+  location: http://reject-200/
+scriptings:
+- http_request:
+    name: YouTube 请求头
+    match: ^https?://youtubei\.googleapis\.com/youtubei/v1/log_event(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/yt-auto-header.js
+- http_request:
+    name: YouTube 播放请求
+    match: ^https?://youtubei\.googleapis\.com/youtubei/v1/player(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/yt-auto-request.js
+    body_required: true
+- http_request:
+    name: YouTube initplayback 请求
+    match: ^https?://[\w-]+\.googlevideo\.com/initplayback(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/yt-auto-request.js
+    body_required: true
+- http_request:
+    name: YouTube videoplayback 请求
+    match: ^https?://[\w-]+\.googlevideo\.com/videoplayback(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/yt-auto-request.js
+    body_required: true
+- http_response:
+    name: YouTube 响应净化
+    match: ^https?://youtubei\.googleapis\.com/youtubei/v1/(navigation/resolve_url|browse|next|player|search|reel/reel_watch_sequence|guide|account/get_setting|offline/get_download_action|get_watch|config|log_event)(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/yt-auto-response.js
+    body_required: true
+- http_response:
+    name: YouTube initplayback 响应
+    match: ^https?://[\w-]+\.googlevideo\.com/initplayback(?:\?.*)?$
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/yt-auto-response.js
+    body_required: true
+- http_response:
+    name: YouTube 字幕翻译
+    match: ^https?://(?:(?:www|m)\.)?youtube\.com/api/timedtext\?(?:.*&)?ytqx_translate=zh-Hans(?:&|$)
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/yt-auto-response.js
+    body_required: true
+mitm:
+  hostnames:
+    includes:
+    - '*.googlevideo.com'
+    - www.youtube.com
+    - m.youtube.com
+    - s.youtube.com
+    - youtubei.googleapis.com
