@@ -151,6 +151,7 @@ scriptings:
     script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Maoyan.js
     body_required: true
     timeout: 10
+    binary_body: true
 - http_response:
     name: 猫眼Shark配置降级
     match: ^https?://portal-portm\.meituan\.com/horn_ios(/mergeRequest)?(\?|$)

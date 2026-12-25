@@ -23,30 +23,35 @@ scriptings:
     timeout: 10
     env:
       argument: hide_tab_city={{hide_tab_city}}&hide_tab_hottopic={{hide_tab_hottopic}}&hide_tab_nearby={{hide_tab_nearby}}&hide_tab_follow={{hide_tab_follow}}
+    binary_body: true
 - http_response:
     name: 点评-去点评榜单免费试
     match: ^https?://mapi\.dianping\.com/mapi/dphomepage/indexmodules\.bin
     script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Home.js
     body_required: true
     timeout: 10
+    binary_body: true
 - http_response:
     name: 点评-去首页侧边栏
     match: ^https?://mapi\.dianping\.com/mapi/dphomepage/operationcomponents\.bin
     script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Home.js
     body_required: true
     timeout: 10
+    binary_body: true
 - http_response:
     name: 点评-去我的页四宫格
     match: ^https?://mapi\.dianping\.com/mapi/mytabfeedpromotev2\.bin
     script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Home.js
     body_required: true
     timeout: 10
+    binary_body: true
 - http_response:
     name: 点评-去我的页四宫格新版
     match: ^https?://mapi\.dianping\.com/mapi/mytabfeedpromote\.bin
     script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Home.js
     body_required: true
     timeout: 10
+    binary_body: true
 - http_response:
     name: 点评-我的页工具与笔记
     match: ^https?://mapi\.dianping\.com/mapi/getmytabelementsv2\.bin
@@ -55,6 +60,7 @@ scriptings:
     timeout: 10
     env:
       argument: my_hide_wallet_row={{my_hide_wallet_row}}
+    binary_body: true
 - http_response:
     name: 点评-我的页工具与笔记v3
     match: ^https?://mapi\.dianping\.com/mapi/getmytabelementsv3\.bin
@@ -63,6 +69,7 @@ scriptings:
     timeout: 10
     env:
       argument: my_hide_wallet_row={{my_hide_wallet_row}}
+    binary_body: true
 - http_response:
     name: 点评-我的页工具与笔记新版
     match: ^https?://mapi\.dianping\.com/mapi/getmytabelements\.bin
@@ -71,18 +78,21 @@ scriptings:
     timeout: 10
     env:
       argument: my_hide_wallet_row={{my_hide_wallet_row}}
+    binary_body: true
 - http_response:
     name: 点评-生活家计划
     match: ^https?://mapi\.dianping\.com/mapi/noble/mytablifeartistcard\.bin
     script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Home.js
     body_required: true
     timeout: 10
+    binary_body: true
 - http_response:
     name: 点评-打卡足迹
     match: ^https?://mapi\.dianping\.com/mapi/user\.bin
     script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Home.js
     body_required: true
     timeout: 10
+    binary_body: true
 - http_response:
     name: 点评-去收藏浏览区
     match: ^https?://mapi\.dianping\.com/mapi/halo/halo\.newparam
@@ -95,18 +105,21 @@ scriptings:
     script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Search.js
     body_required: true
     timeout: 10
+    binary_body: true
 - http_response:
     name: 点评-搜索热点空响应
     match: ^https?://mapi\.dianping\.com/mapi/hotsuggest\.bin
     script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Search.js
     body_required: true
     timeout: 10
+    binary_body: true
 - http_response:
     name: 点评-搜索发现空响应
     match: ^https?://mapi\.dianping\.com/mapi/searchdirectsuggest\.bin
     script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Search.js
     body_required: true
     timeout: 10
+    binary_body: true
 - http_response:
     name: 点评-去首页信息流
     match: ^https?://mapi\.dianping\.com/mapi/guesslike/indexfeeds\.bin
@@ -115,6 +128,7 @@ scriptings:
     timeout: 10
     env:
       argument: home_hide_feed={{home_hide_feed}}
+    binary_body: true
 - http_response:
     name: 点评-去境外首页信息流
     match: ^https?://mapi\.dianping\.com/mapi/guesslike/overseafeeds\.bin
@@ -123,6 +137,7 @@ scriptings:
     timeout: 10
     env:
       argument: home_hide_feed={{home_hide_feed}}
+    binary_body: true
 mitm:
   hostnames:
     includes:
