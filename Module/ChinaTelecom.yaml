@@ -1,0 +1,27 @@
+name: 中国电信去广告
+description: 开屏广告拦截，某些APP要清除缓存或者重新安装才会生效（fmz200/奶思）
+author: fmz200
+icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChinaTelecom.png
+rules:
+  - domain: ad.21cn.com
+    policy: REJECT
+  - domain: ad.k.21cn.com
+    policy: REJECT
+  - domain: admarket.21cn.com
+    policy: REJECT
+  - domain: adshows.21cn.com
+    policy: REJECT
+  - ip_cidr: 122.229.8.47/32
+    policy: REJECT
+  - ip_cidr: 122.229.29.89/32
+    policy: REJECT
+url_rewrites:
+  - match: ^https?://cloud\.189\.cn/include/splash/
+    location: http://reject-404/
+  - match: ^https?://zt-app\.go189\.cn/zt-app/welcome/.*?Animation
+    location: http://reject-img/
+mitm:
+  hostnames:
+    includes:
+      - cloud.189.cn
+      - zt-app.go189.cn
