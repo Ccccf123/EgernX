@@ -1,0 +1,73 @@
+name: 肯德基去广告
+description: 移除启动广告 移除弹窗广告 精简首页 精简会员中心页 精简外送到家/到店自取页 支持自定义首页/会员中心页/外送到家/到店自取页
+author: 杏九
+homepage: https://t.me/XinG9102
+icon: https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC.png
+compat_arguments:
+  homePromoZone: 'true'
+  homeRetailFeeds: 'true'
+  orderRecommend: 'true'
+  aiOrderBubble: 'true'
+  memberCampus: 'true'
+  memberCalendar: 'true'
+compat_arguments_desc: 'homePromoZone:首页-热卖与推荐优惠
+
+  homeRetailFeeds:首页-百胜出品与零售好物
+
+  orderRecommend:点餐-为你推荐
+
+  aiOrderBubble:底栏-AI点餐引导气泡
+
+  memberCampus:会员-校园专区
+
+  memberCalendar:会员-陪伴日历'
+rules:
+- domain:
+    match: appprime.kfc.com.cn
+    policy: REJECT
+- domain:
+    match: adttrackingprd.hwwt8.com
+    policy: REJECT
+- domain:
+    match: trackingprd.hwwt8.com
+    policy: REJECT
+- ip_cidr:
+    match: 203.107.1.1/32
+    policy: REJECT
+    no_resolve: true
+- ip_cidr:
+    match: 203.107.1.33/32
+    policy: REJECT
+    no_resolve: true
+- ip_cidr:
+    match: 203.107.1.34/32
+    policy: REJECT
+    no_resolve: true
+- ip_cidr:
+    match: 203.107.1.35/32
+    policy: REJECT
+    no_resolve: true
+scriptings:
+- http_request:
+    name: 肯德基缓存去重
+    match: ^https?://res\.kfc\.com\.cn/(?:CRM/kfcad/(?:apphome6|bootStrap/rn|pop|media_pop|newFeeds|promotionZone|components/app/calendar|custom_v2/rn/kfc(?:Delivery|Preorder)Config|configuration/index\.json)|ruleConfig/jsonFile/cmsSetting_(?:messagePop|kfcHomePageRule)\.json)
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/KFC.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 肯德基净化
+    match: ^https?://(?:dynamicad\.kfc\.com\.cn/api/(?:app/(?:newad(?:/(?:bootStrap|newpop|promotionzone|newFeeds|multiBrand|aiOrderConfig))?|nearbyStoreAds)|app6/pop|homePage/v3/personalAd|ordering/ad)|res\.kfc\.com\.cn/(?:CRM/kfcad/(?:apphome6|bootStrap/rn|pop|media_pop|newFeeds|promotionZone|components/app/calendar|custom_v2/rn/kfc(?:Delivery|Preorder)Config|configuration/index\.json)|ruleConfig/jsonFile/cmsSetting_(?:messagePop|kfcHomePageRule)\.json)|(?:delivery\.4008823823\.com\.cn/delivery-portal|rnorder\.kfc\.com\.cn/preorder-portal)/api/v2/activity/magicCube|map\.kfc\.com\.cn/map_coupon/crowdChannel/memberCenter/query|aiagent\.kfc\.com\.cn/agent-service/aiagent/(?:menu/)?getUserWelcome)
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/KFC.js
+    body_required: true
+    timeout: 10
+    env:
+      argument: homePromoZone={{{homePromoZone}}}&homeRetailFeeds={{{homeRetailFeeds}}}&orderRecommend={{{orderRecommend}}}&aiOrderBubble={{{aiOrderBubble}}}&memberCampus={{{memberCampus}}}&memberCalendar={{{memberCalendar}}}
+mitm:
+  hostnames:
+    includes:
+    - dynamicad.kfc.com.cn
+    - res.kfc.com.cn
+    - delivery.4008823823.com.cn
+    - rnorder.kfc.com.cn
+    - map.kfc.com.cn
+    - aiagent.kfc.com.cn

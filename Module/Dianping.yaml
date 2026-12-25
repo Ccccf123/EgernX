@@ -1,0 +1,129 @@
+name: 大众点评去广告
+description: 移除开屏广告、精简首页/我的页/搜索页、移除搜索框填充词（原插件注明需搭配美团去广告）
+author: SummerSun
+icon: https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.png
+compat_arguments:
+  home_hide_feed: 'true'
+  hide_tab_city: 'false'
+  hide_tab_hottopic: 'true'
+  hide_tab_nearby: 'true'
+  hide_tab_follow: 'true'
+  my_hide_wallet_row: 'true'
+url_rewrites:
+- match: ^https?://mapi\.dianping\.com/mapi/operating/loadsplashconfig\.bin
+  actions:
+  - respond:
+      status_code: 404
+scriptings:
+- http_response:
+    name: 点评-去首页签到入口与顶部频道开关
+    match: ^https?://mapi\.dianping\.com/mapi/dphomepage/homeframe\.bin
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Home.js
+    body_required: true
+    timeout: 10
+    env:
+      argument: hide_tab_city={{hide_tab_city}}&hide_tab_hottopic={{hide_tab_hottopic}}&hide_tab_nearby={{hide_tab_nearby}}&hide_tab_follow={{hide_tab_follow}}
+- http_response:
+    name: 点评-去点评榜单免费试
+    match: ^https?://mapi\.dianping\.com/mapi/dphomepage/indexmodules\.bin
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Home.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 点评-去首页侧边栏
+    match: ^https?://mapi\.dianping\.com/mapi/dphomepage/operationcomponents\.bin
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Home.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 点评-去我的页四宫格
+    match: ^https?://mapi\.dianping\.com/mapi/mytabfeedpromotev2\.bin
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Home.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 点评-去我的页四宫格新版
+    match: ^https?://mapi\.dianping\.com/mapi/mytabfeedpromote\.bin
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Home.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 点评-我的页工具与笔记
+    match: ^https?://mapi\.dianping\.com/mapi/getmytabelementsv2\.bin
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Home.js
+    body_required: true
+    timeout: 10
+    env:
+      argument: my_hide_wallet_row={{my_hide_wallet_row}}
+- http_response:
+    name: 点评-我的页工具与笔记v3
+    match: ^https?://mapi\.dianping\.com/mapi/getmytabelementsv3\.bin
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Home.js
+    body_required: true
+    timeout: 10
+    env:
+      argument: my_hide_wallet_row={{my_hide_wallet_row}}
+- http_response:
+    name: 点评-我的页工具与笔记新版
+    match: ^https?://mapi\.dianping\.com/mapi/getmytabelements\.bin
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Home.js
+    body_required: true
+    timeout: 10
+    env:
+      argument: my_hide_wallet_row={{my_hide_wallet_row}}
+- http_response:
+    name: 点评-生活家计划
+    match: ^https?://mapi\.dianping\.com/mapi/noble/mytablifeartistcard\.bin
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Home.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 点评-打卡足迹
+    match: ^https?://mapi\.dianping\.com/mapi/user\.bin
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Home.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 点评-去收藏浏览区
+    match: ^https?://mapi\.dianping\.com/mapi/halo/halo\.newparam
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Halo.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 点评-首页搜索热词
+    match: ^https?://mapi\.dianping\.com/mapi/searchindexprompt\.bin
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Search.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 点评-搜索热点空响应
+    match: ^https?://mapi\.dianping\.com/mapi/hotsuggest\.bin
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Search.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 点评-搜索发现空响应
+    match: ^https?://mapi\.dianping\.com/mapi/searchdirectsuggest\.bin
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Search.js
+    body_required: true
+    timeout: 10
+- http_response:
+    name: 点评-去首页信息流
+    match: ^https?://mapi\.dianping\.com/mapi/guesslike/indexfeeds\.bin
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Feed.js
+    body_required: true
+    timeout: 10
+    env:
+      argument: home_hide_feed={{home_hide_feed}}
+- http_response:
+    name: 点评-去境外首页信息流
+    match: ^https?://mapi\.dianping\.com/mapi/guesslike/overseafeeds\.bin
+    script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Feed.js
+    body_required: true
+    timeout: 10
+    env:
+      argument: home_hide_feed={{home_hide_feed}}
+mitm:
+  hostnames:
+    includes:
+    - mapi.dianping.com
