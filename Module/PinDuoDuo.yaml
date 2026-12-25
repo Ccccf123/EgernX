@@ -162,9 +162,11 @@ url_rewrites:
   location: http://reject-dict/
 - match: ^https://api\.pinduoduo\.com/api/caterham/v2/query/goods_detail_with_tags\?
   location: http://reject-dict/
+- match: ^https://api\.pinduoduo\.com/api/cappuccino/splash
+  location: http://reject-dict/
 body_rewrites:
 - response_jq:
-    match: ^https://api\.pinduoduo\.com/api/alexa/homepage/hub\?
+    match: ^https://api\.pinduoduo\.com/api/alexa/homepage/(config/)?hub\?
     filter: delpaths([["result","dy_module","irregular_banner_dy"],["result","icon_set"],["result","search_bar_hot_query"]])
       | if .result.bottom_tabs then .result.bottom_tabs |= map(select(.link | IN("index.html",
       "chat_list.html", "personal.html"))) else . end | if .result.buffer_bottom_tabs
@@ -198,7 +200,7 @@ scriptings:
     body_required: true
 - http_response:
     name: 拼多多底栏精简
-    match: ^https://api\.pinduoduo\.com/api/alexa/homepage/hub(/refresh)?\?
+    match: ^https://api\.pinduoduo\.com/api/alexa/homepage/(config/)?hub(/refresh)?\?
     script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/PinduoduoBottom.js
     body_required: true
 - http_response:
