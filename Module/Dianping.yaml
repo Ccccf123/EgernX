@@ -9,6 +9,14 @@ compat_arguments:
   hide_tab_nearby: 'true'
   hide_tab_follow: 'true'
   my_hide_wallet_row: 'true'
+rules:
+- and:
+    match:
+    - domain:
+        match: mapi.dianping.com
+    - protocol:
+        match: udp
+    policy: REJECT
 url_rewrites:
 - match: ^https?://mapi\.dianping\.com/mapi/operating/loadsplashconfig\.bin
   actions:
@@ -99,6 +107,7 @@ scriptings:
     script_url: https://raw.githubusercontent.com/Ccccf123/EgernX/main/Module/JS/Dianping-Halo.js
     body_required: true
     timeout: 10
+    binary_body: true
 - http_response:
     name: 点评-首页搜索热词
     match: ^https?://mapi\.dianping\.com/mapi/searchindexprompt\.bin
