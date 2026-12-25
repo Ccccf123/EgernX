@@ -17,9 +17,9 @@ rules:
     policy: REJECT
 url_rewrites:
   - match: ^https?://cloud\.189\.cn/include/splash/
-    location: http://reject-404/
+    location: "http://reject-404/"
   - match: ^https?://zt-app\.go189\.cn/zt-app/welcome/.*?Animation
-    location: http://reject-img/
+    location: "http://reject-img/"
 mitm:
   hostnames:
     includes:
