@@ -4,6 +4,13 @@ author: ZenmoFeiShi, 可莉🅥，Egern 格式转换
 icon: https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/PinDuoDuo.png
 open_url: https://apps.apple.com/app/id1044283059
 rules:
+- and:
+    match:
+    - domain:
+        match: api.pinduoduo.com
+    - protocol:
+        match: udp
+    policy: REJECT
 - domain:
     match: titan.pinduoduo.com
     policy: REJECT
@@ -158,7 +165,12 @@ url_rewrites:
 body_rewrites:
 - response_jq:
     match: ^https://api\.pinduoduo\.com/api/alexa/homepage/hub\?
-    filter: delpaths([["result","dy_module","irregular_banner_dy"],["result","icon_set"],["result","search_bar_hot_query"]]) | if .result.bottom_tabs then .result.bottom_tabs |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) else . end | if .result.buffer_bottom_tabs then .result.buffer_bottom_tabs |= map(select(.link | IN("index.html", "chat_list.html", "personal.html"))) else . end | if .result.all_top_opts then .result.all_top_opts |= map(del(.selected_image, .image, .height, .width)) else . end
+    filter: delpaths([["result","dy_module","irregular_banner_dy"],["result","icon_set"],["result","search_bar_hot_query"]])
+      | if .result.bottom_tabs then .result.bottom_tabs |= map(select(.link | IN("index.html",
+      "chat_list.html", "personal.html"))) else . end | if .result.buffer_bottom_tabs
+      then .result.buffer_bottom_tabs |= map(select(.link | IN("index.html", "chat_list.html",
+      "personal.html"))) else . end | if .result.all_top_opts then .result.all_top_opts
+      |= map(del(.selected_image, .image, .height, .width)) else . end
 - response_jq:
     match: ^https://api\.pinduoduo\.com/search\?
     filter: delpaths([["expansion"]])
@@ -176,7 +188,8 @@ body_rewrites:
     filter: delpaths([["marketing_banner_vo"],["shipping","banner_above_recommend"]])
 - response_jq:
     match: ^https://api\.pinduoduo\.com/api/aristotle/order_list_v4\?
-    filter: if .orders then .orders |= map(if .order_buttons then .order_buttons |= map(del(.order_growth_tip)) else . end) else . end
+    filter: if .orders then .orders |= map(if .order_buttons then .order_buttons |=
+      map(del(.order_growth_tip)) else . end) else . end
 scriptings:
 - http_response:
     name: 移除扫码取件页面商品推荐及弹窗
@@ -200,5 +213,6 @@ scriptings:
     body_required: true
 mitm:
   hostnames:
-  - api.pinduoduo.com
-  - m.pinduoduo.net
+    includes:
+    - api.pinduoduo.com
+    - m.pinduoduo.net
