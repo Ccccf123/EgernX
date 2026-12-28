@@ -521,13 +521,25 @@ const serviceConfigs = [ ...baseGroups, {
   direct: true,
   providers: {
     emby: {
-      ...ruleProviderCommonDomain,
-      url: `${ruleSetBaseUrl}geosite/category-emby.mrs`,
-      path: "./ruleset/emby.mrs"
+      type: "http",
+      format: "yaml",
+      interval: 86400,
+      behavior: "domain",
+      url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Flclash/Emby.yaml",
+      path: "./ruleset/emby.yaml"
+    },
+    emby_ip: {
+      type: "http",
+      format: "yaml",
+      interval: 86400,
+      behavior: "ipcidr",
+      url: "https://raw.githubusercontent.com/Ccccf123/EgernX/main/Flclash/Emby_ip.yaml",
+      path: "./ruleset/emby_ip.yaml"
     }
   },
   icon: "https://raw.githubusercontent.com/aaANDkk/Qure_Style_SVG/main/icon/png/common/Emby.png",
-  rules: [ "RULE-SET,emby,Emby" ]
+  rules: [ "RULE-SET,emby,Emby" ],
+  ipRules: [ "RULE-SET,emby_ip,Emby,no-resolve" ]
 }, {
   name: "Spotify",
   baseOption: selectBaseOption,
