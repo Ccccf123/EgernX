@@ -70,7 +70,7 @@ const ruleOptionsEnable = {
   隐藏地区手动选择组: false,
   分流组添加所有节点: false,
   过滤低倍率节点: false,
-  过滤高倍率节点: false,
+  过滤高倍率节点: true, // 全局排除 2 倍及以上节点（如 2.00x）
   代理IPV4优先: false,
   代理IPV6优先: false,
   链式代理: false,
